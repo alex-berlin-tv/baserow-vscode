@@ -1,5 +1,7 @@
 # Baserow Formula (VS Code)
 
+**⚠️ Warning: This code was generated entirely by an LLM. Use it at your own risk.**
+
 Syntax highlighting, formatting, and autocompletion for [Baserow](https://baserow.io) formula fields.
 
 ## Features
