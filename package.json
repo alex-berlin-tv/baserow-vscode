@@ -1,0 +1,45 @@
+{
+  "name": "baserow-formula",
+  "displayName": "Baserow Formula",
+  "description": "Syntax highlighting, formatting, and completion for Baserow formula language",
+  "version": "0.1.0",
+  "publisher": "baserow-vscode",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:baserow-formula"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "baserow-formula",
+        "aliases": [
+          "Baserow Formula",
+          "baserow-formula"
+        ],
+        "extensions": [
+          ".brf"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "baserow-formula",
+        "scopeName": "source.baserow-formula",
+        "path": "./syntaxes/baserow-formula.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/parser.test.js test/formatter.test.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0"
+  }
+}

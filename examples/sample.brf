@@ -1,0 +1,4 @@
+if(
+  field('Status') = 'Done',
+  concat('✓ ', field('Title')),
+)

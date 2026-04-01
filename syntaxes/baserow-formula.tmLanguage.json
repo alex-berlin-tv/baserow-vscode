@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Baserow Formula",
+  "scopeName": "source.baserow-formula",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#literals" },
+    { "include": "#builtin" },
+    { "include": "#functions" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.baserow-formula",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.baserow-formula",
+          "match": "//.*"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.baserow-formula",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.baserow-formula",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.baserow-formula",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.baserow-formula",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "constant.language.baserow-formula",
+          "match": "(?i)\\b(true|false)\\b"
+        }
+      ]
+    },
+    "builtin": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.baserow-formula",
+          "match": "(?i)\\b(field|lookup|field_by_id)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.baserow-formula",
+          "match": "(?i)\\b(abs|add|and|any|array_agg|array_agg_no_nesting|array_agg_unnesting|avg|bc_to_null|button|ceil|concat|contains|count|date_diff|date_interval|datetime_format|datetime_format_tz|day|divide|encode_uri|encode_uri_component|error_to_nan|error_to_null|even|every|exp|filter|floor|get_file_count|get_file_mime_type|get_file_size|get_file_visible_name|get_image_height|get_image_width|get_link_label|get_link_url|get_single_select_value|greatest|has_option|if|index|int|is_image|is_nan|is_null|isblank|join|least|left|length|ln|log|lower|max|min|minus|mod|month|multiply|multiple_select_count|multiple_select_options_agg|many_to_many_agg|many_to_many_count|not|now|odd|or|power|regex_replace|replace|reverse|right|round|row_id|search|second|sign|split_part|sqrt|stddev_pop|stddev_sample|sum|t|todate|todate_tz|today|toduration|tonumber|toseconds|totext|tovarchar|tourl|trim|trunc|upper|variance_pop|variance_sample|when_empty|when_nan|year|string_agg_many_to_many_values|string_agg_multiple_select_values|jsonb_extract_path_text)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.baserow-formula",
+          "match": "-?(?:\\d+\\.\\d+(?:[eE][-+]?\\d+)?|\\d+(?:[eE]\\d+)?)"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.baserow-formula",
+          "match": "!=|&&|\\|\\||<=|>=|==|>|<|=|\\+|\\-|\\*|/"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.baserow-formula",
+          "match": "[(),]"
+        }
+      ]
+    }
+  }
+}

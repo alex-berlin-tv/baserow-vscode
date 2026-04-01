@@ -1,0 +1,21 @@
+---
+alwaysApply: true
+---
+
+# About this project
+
+## Background and aim
+
+Baserow is an open source alternative to Airtable. As Airtable it provides a spreadsheet-like interface for managing data. And as in Airtable there is a column type called "Formula" that allows you to write formulas to calculate the value of a cell. For this functionality Baserow uses a custom formula language. The aim of this project is to create a VS Code extension that provides syntax highlighting and formatting for the Baserow formula language.
+
+The VS Code extension should be able to:
+
+- Syntax highlight the formula language
+- Format the formula language
+- Provide auto completion for the formula language
+- Uses two spaces for indentation
+
+## Information and resources
+
+- There is a technical guide/documentation about the formula language aimed at developers: https://baserow.io/docs/technical/formula-technical-guide
+- In the GitHub repository of Baserow you find the complete implementation of the formula language. https://github.com/baserow/baserow/tree/develop/formula You'll find the grammar in form of a .g4 file.
